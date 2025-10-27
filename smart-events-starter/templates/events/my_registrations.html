@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Mis inscripciones</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Evento</th>
+      <th>Fecha</th>
+      <th>Lugar</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in registros %}
+      <tr>
+        <td><a href="{% url 'events:detail' r.evento.pk %}">{{ r.evento.titulo }}</a></td>
+        <td>{{ r.evento.fecha_hora|date:"d/m/Y H:i" }}</td>
+        <td>{{ r.evento.lugar }}</td>
+        <td>
+          <form method="post" action="{% url 'events:unregister' r.evento.pk %}">{% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger">Anular</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">No tienes inscripciones.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

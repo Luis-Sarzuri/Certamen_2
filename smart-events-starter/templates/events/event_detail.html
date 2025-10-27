@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <h1>{{ evento.titulo }}</h1>
+    {% if evento.imagen %}
+      <img src="{{ evento.imagen.url }}" class="img-fluid rounded mb-3" alt="{{ evento.titulo }}">
+    {% endif %}
+    <ul class="list-group mb-3">
+      <li class="list-group-item"><strong>Fecha y hora:</strong> {{ evento.fecha_hora|date:"d/m/Y H:i" }}</li>
+      <li class="list-group-item"><strong>Lugar:</strong> {{ evento.lugar }}</li>
+      <li class="list-group-item"><strong>Valor:</strong> ${{ evento.precio }}</li>
+      <li class="list-group-item"><strong>Plazas disponibles:</strong> {{ evento.plazas_disponibles }}</li>
+    </ul>
+    {% if user.is_authenticated %}
+      <div class="d-flex gap-2">
+        <form method="post" action="{% url 'events:register' evento.pk %}">{% csrf_token %}
+          <button class="btn btn-success" {% if evento.esta_lleno %}disabled{% endif %}>Inscribirme</button>
+        </form>
+        <form method="post" action="{% url 'events:unregister' evento.pk %}">{% csrf_token %}
+          <button class="btn btn-outline-danger">Anular inscripción</button>
+        </form>
+      </div>
+    {% else %}
+      <a class="btn btn-warning" href="{% url 'login' %}?next={{ request.path }}">Inicia sesión para inscribirte</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
